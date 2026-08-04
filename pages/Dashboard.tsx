@@ -73,6 +73,7 @@ const Dashboard: React.FC = () => {
   const [newName, setNewName] = useState('');
   const [newCategory, setNewCategory] = useState('Tops');
   const [newPrice, setNewPrice] = useState('');
+  const [newCompareAtPrice, setNewCompareAtPrice] = useState('');
   const [newStock, setNewStock] = useState('');
   const [newImageUrl, setNewImageUrl] = useState('');
 
@@ -80,12 +81,14 @@ const Dashboard: React.FC = () => {
     setNewName('');
     setNewCategory('Tops');
     setNewPrice('');
+    setNewCompareAtPrice('');
     setNewStock('');
     setNewImageUrl('');
     setSelectedFile(null);
     setSelectedFileName(null);
     setImagePreview(null);
   };
+
 
   const handleAddProduct = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,10 +128,12 @@ const Dashboard: React.FC = () => {
             name: newName,
             category: newCategory,
             price: parseFloat(newPrice) || 0,
+            compare_at_price: newCompareAtPrice ? parseFloat(newCompareAtPrice) : null,
             image_url: finalImageUrl,
             stock_quantity: parseInt(newStock) || 0,
           },
         ]);
+
 
       if (insertError) throw insertError;
 
@@ -195,10 +200,12 @@ const Dashboard: React.FC = () => {
           name: newName,
           category: newCategory,
           price: parseFloat(newPrice) || 0,
+          compare_at_price: newCompareAtPrice ? parseFloat(newCompareAtPrice) : null,
           image_url: finalImageUrl,
           stock_quantity: parseInt(newStock) || 0,
         })
         .eq('id', editingProduct.id);
+
 
       if (updateError) throw updateError;
 
@@ -428,7 +435,12 @@ const Dashboard: React.FC = () => {
                   </span>
                 </td>
                 <td className="p-6">
-                  <p className="text-sm font-bold">₦{product.price.toLocaleString()}</p>
+                  <div>
+                    {product.compare_at_price && product.compare_at_price > product.price && (
+                      <p className="text-[10px] text-zinc-500 line-through">₦{product.compare_at_price.toLocaleString()}</p>
+                    )}
+                    <p className="text-sm font-bold">₦{product.price.toLocaleString()}</p>
+                  </div>
                 </td>
                 <td className="p-6">
                   <div className="flex items-center space-x-2">
@@ -444,11 +456,13 @@ const Dashboard: React.FC = () => {
                         setNewName(product.name);
                         setNewCategory(product.category);
                         setNewPrice(product.price.toString());
+                        setNewCompareAtPrice(product.compare_at_price?.toString() || '');
                         setNewStock(product.stock_quantity?.toString() || '0');
                         setNewImageUrl(product.image_url || product.image || '');
                         setImagePreview(product.image_url || product.image || '');
                         setIsEditModalOpen(true);
                       }}
+
                       className="p-2 bg-zinc-900/50 hover:bg-zinc-800 text-zinc-500 hover:text-white transition-all rounded-lg border border-zinc-800"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -788,6 +802,8 @@ const Dashboard: React.FC = () => {
           setNewCategory={setNewCategory}
           newPrice={newPrice}
           setNewPrice={setNewPrice}
+          newCompareAtPrice={newCompareAtPrice}
+          setNewCompareAtPrice={setNewCompareAtPrice}
           newStock={newStock}
           setNewStock={setNewStock}
           newImageUrl={newImageUrl}
@@ -817,6 +833,8 @@ const Dashboard: React.FC = () => {
           setNewCategory={setNewCategory}
           newPrice={newPrice}
           setNewPrice={setNewPrice}
+          newCompareAtPrice={newCompareAtPrice}
+          setNewCompareAtPrice={setNewCompareAtPrice}
           newStock={newStock}
           setNewStock={setNewStock}
           newImageUrl={newImageUrl}
@@ -914,6 +932,8 @@ interface AddProductModalProps {
   setNewCategory: (val: string) => void;
   newPrice: string;
   setNewPrice: (val: string) => void;
+  newCompareAtPrice: string;
+  setNewCompareAtPrice: (val: string) => void;
   newStock: string;
   setNewStock: (val: string) => void;
   newImageUrl: string;
@@ -937,6 +957,8 @@ const AddProductModal: React.FC<AddProductModalProps> = ({
   setNewCategory,
   newPrice,
   setNewPrice,
+  newCompareAtPrice,
+  setNewCompareAtPrice,
   newStock,
   setNewStock,
   newImageUrl,
@@ -999,7 +1021,20 @@ const AddProductModal: React.FC<AddProductModalProps> = ({
             </select>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-600">Price (₦)</label>
+            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-600">Initial Stock</label>
+            <input
+              type="number"
+              value={newStock}
+              onChange={(e) => setNewStock(e.target.value)}
+              className="w-full bg-black border border-zinc-900 p-3 text-[11px] font-black focus:border-[#D4AF37] outline-none transition-colors text-white"
+              placeholder="100"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-600">Active Price (₦)</label>
             <input
               type="number"
               required
@@ -1009,20 +1044,20 @@ const AddProductModal: React.FC<AddProductModalProps> = ({
               placeholder="0.00"
             />
           </div>
+          <div className="space-y-1.5">
+            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-600">Compare-at Price (₦) - Optional</label>
+            <input
+              type="number"
+              value={newCompareAtPrice}
+              onChange={(e) => setNewCompareAtPrice(e.target.value)}
+              className="w-full bg-black border border-zinc-900 p-3 text-[11px] font-black focus:border-[#D4AF37] outline-none transition-colors text-white"
+              placeholder="e.g. 10000"
+            />
+          </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[9px] font-black uppercase tracking-widest text-zinc-600">Initial Stock</label>
-          <input
-            type="number"
-            value={newStock}
-            onChange={(e) => setNewStock(e.target.value)}
-            className="w-full bg-black border border-zinc-900 p-3 text-[11px] font-black focus:border-[#D4AF37] outline-none transition-colors text-white"
-            placeholder="100"
-          />
-        </div>
 
-        <div className="space-y-1.5">
           <label className="text-[9px] font-black uppercase tracking-widest text-zinc-600">Product Image Assets</label>
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-3">
@@ -1094,6 +1129,8 @@ const EditProductModal: React.FC<any> = ({
   setNewCategory,
   newPrice,
   setNewPrice,
+  newCompareAtPrice,
+  setNewCompareAtPrice,
   newStock,
   setNewStock,
   newImageUrl,
@@ -1181,7 +1218,19 @@ const EditProductModal: React.FC<any> = ({
               </select>
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-zinc-600">Price (₦)</label>
+              <label className="text-[10px] font-black uppercase tracking-widest text-zinc-600">Inventory Supply</label>
+              <input
+                type="number"
+                value={newStock}
+                onChange={(e) => setNewStock(e.target.value)}
+                className="w-full bg-zinc-950 border border-zinc-900 p-4 text-xs font-black focus:border-[#D4AF37] outline-none transition-colors text-white"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-zinc-600">Active Price (₦)</label>
               <input
                 type="number"
                 required
@@ -1190,16 +1239,16 @@ const EditProductModal: React.FC<any> = ({
                 className="w-full bg-zinc-950 border border-zinc-900 p-4 text-xs font-black focus:border-[#D4AF37] outline-none transition-colors text-white"
               />
             </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-widest text-zinc-600">Inventory Supply</label>
-            <input
-              type="number"
-              value={newStock}
-              onChange={(e) => setNewStock(e.target.value)}
-              className="w-full bg-zinc-950 border border-zinc-900 p-4 text-xs font-black focus:border-[#D4AF37] outline-none transition-colors text-white"
-            />
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-zinc-600">Compare-at Price (₦) - Optional</label>
+              <input
+                type="number"
+                value={newCompareAtPrice}
+                onChange={(e) => setNewCompareAtPrice(e.target.value)}
+                className="w-full bg-zinc-950 border border-zinc-900 p-4 text-xs font-black focus:border-[#D4AF37] outline-none transition-colors text-white"
+                placeholder="e.g. 10000"
+              />
+            </div>
           </div>
 
           <div className="space-y-2">

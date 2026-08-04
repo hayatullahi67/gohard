@@ -6,11 +6,13 @@ export interface Product {
   name: string;
   category: Category;
   price: number;
+  compare_at_price?: number;
   image?: string;
   image_url?: string;
   tag?: string;
   description?: string;
   stock_quantity?: number;
+
 }
 
 export interface NavItem {

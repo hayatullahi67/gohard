@@ -11,14 +11,21 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addToCart } = useCart();
   const isOutOfStock = product.stock_quantity !== undefined && product.stock_quantity <= 0;
 
+  const hasDiscount = !!(product.compare_at_price && product.compare_at_price > product.price);
+  const discountPercent = hasDiscount
+    ? Math.round(((product.compare_at_price! - product.price) / product.compare_at_price!) * 100)
+    : 0;
+  const activeTag = product.tag || (hasDiscount ? `-${discountPercent}% OFF` : undefined);
+
   return (
     <div className="group relative">
       <div className="aspect-[4/5] overflow-hidden bg-zinc-900 relative">
-        {product.tag && (
+        {activeTag && (
           <span className="absolute top-4 left-4 z-10 bg-[#D4AF37] text-black text-[10px] font-black px-2 py-1 tracking-tighter italic">
-            {product.tag}
+            {activeTag}
           </span>
         )}
+
         <img
           src={product.image_url || product.image}
           alt={product.name}
@@ -60,7 +67,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 </span>
               )}
             </div>
-            <p className="mt-1 font-bold text-sm italic tracking-tighter text-[#D4AF37]">₦{product.price.toLocaleString()}</p>
+            <p className="mt-1 font-bold text-sm italic tracking-tighter flex items-center gap-2">
+              {hasDiscount && (
+                <span className="line-through text-zinc-600 font-normal text-xs">
+                  ₦{product.compare_at_price?.toLocaleString()}
+                </span>
+              )}
+              <span className="text-[#D4AF37]">₦{product.price.toLocaleString()}</span>
+            </p>
+
           </div>
         </div>
         <button
