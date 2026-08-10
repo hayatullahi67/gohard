@@ -3,7 +3,7 @@ import React from 'react';
 import { MessageCircle } from 'lucide-react';
 
 const WhatsAppButton: React.FC = () => {
-    const phoneNumber = '+2349155277239';
+    const phoneNumber = '+2348069372600';
     const message = 'Hello! I would like to make an inquiry.';
     const whatsappUrl = `https://wa.me/${phoneNumber.replace('+', '')}?text=${encodeURIComponent(message)}`;
     const tiktokUrl = 'https://www.tiktok.com/@gohardrepublic';
