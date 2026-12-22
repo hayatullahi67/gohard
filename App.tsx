@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -21,6 +21,19 @@ const ScrollToTop = () => {
 const LayoutWrapper = ({ children }: { children?: React.ReactNode }) => {
   const location = useLocation();
   const isDashboard = location.pathname.startsWith('/dashboard');
+  const isHome = location.pathname === '/';
+  const isShop = location.pathname === '/shop';
+  const isAbout = location.pathname === '/about';
+
+  // Archive pages (Home, Shop, About) ship their own monochrome header/footer/social overlay; the shared checkout drawer stays mounted for them.
+  if (isHome || isShop || isAbout) {
+    return (
+      <>
+        <main>{children}</main>
+        <CartDrawer />
+      </>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -38,7 +51,7 @@ const LayoutWrapper = ({ children }: { children?: React.ReactNode }) => {
 const App: React.FC = () => {
   return (
     <CartProvider>
-      <HashRouter>
+      <BrowserRouter>
         <ScrollToTop />
         <LayoutWrapper>
           <Routes>
@@ -46,9 +59,10 @@ const App: React.FC = () => {
             <Route path="/shop" element={<Shop />} />
             <Route path="/about" element={<About />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </LayoutWrapper>
-      </HashRouter>
+      </BrowserRouter>
     </CartProvider>
   );
 };
