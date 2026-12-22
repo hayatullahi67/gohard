@@ -1,5 +1,5 @@
 import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
-import { ensureEnv } from './env';
+import { ensureEnv } from './env.js';
 
 /**
  * Neon Object Storage (S3-compatible). Server-side only — credentials never reach the browser.

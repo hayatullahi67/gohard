@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { getObject } from './_lib/s3';
-import { getQuery, sendJson } from './_lib/http';
+import { getObject } from './_lib/s3.js';
+import { getQuery, sendJson } from './_lib/http.js';
 
 const KEY_RE = /^[A-Za-z0-9._\-\/]+$/;
 

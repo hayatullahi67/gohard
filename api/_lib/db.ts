@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { ensureEnv } from './env';
+import { ensureEnv } from './env.js';
 
 /**
  * Neon Postgres access (server-side only).

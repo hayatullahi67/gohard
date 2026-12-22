@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { ensureSchema, PRODUCT_COLUMNS, query } from './_lib/db';
-import { requireAdmin } from './_lib/auth';
-import { getQuery, isUuid, readJson, sendJson } from './_lib/http';
+import { ensureSchema, PRODUCT_COLUMNS, query } from './_lib/db.js';
+import { requireAdmin } from './_lib/auth.js';
+import { getQuery, isUuid, readJson, sendJson } from './_lib/http.js';
 
 const ALLOWED_FIELDS = ['name', 'category', 'price', 'compare_at_price', 'tag', 'description', 'image_url', 'stock_quantity'] as const;
 type ProductField = (typeof ALLOWED_FIELDS)[number];

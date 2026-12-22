@@ -5,8 +5,8 @@ import {
     isAuthConfigured,
     setSessionCookie,
     verifyCredentials,
-} from '../_lib/auth';
-import { readJson, sendJson } from '../_lib/http';
+} from '../_lib/auth.js';
+import { readJson, sendJson } from '../_lib/http.js';
 
 /** Simple in-memory brute-force guard (per serverless instance). */
 const attempts = new Map<string, { count: number; resetAt: number }>();

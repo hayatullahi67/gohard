@@ -1,8 +1,8 @@
 import { createHmac, createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { sendJson } from './http';
-import { ensureEnv } from './env';
-import { ensureSchema, query } from './db';
+import { sendJson } from './http.js';
+import { ensureEnv } from './env.js';
+import { ensureSchema, query } from './db.js';
 
 /**
  * Server-side admin auth.

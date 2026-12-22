@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { ensureSchema, ORDER_COLUMNS, query } from './_lib/db';
-import { requireAdmin } from './_lib/auth';
-import { getQuery, isUuid, readJson, sendJson } from './_lib/http';
+import { ensureSchema, ORDER_COLUMNS, query } from './_lib/db.js';
+import { requireAdmin } from './_lib/auth.js';
+import { getQuery, isUuid, readJson, sendJson } from './_lib/http.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
     try {

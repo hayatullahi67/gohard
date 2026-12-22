@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { randomBytes } from 'node:crypto';
-import { putObject, publicUrlForKey } from './_lib/s3';
-import { requireAdmin } from './_lib/auth';
-import { readRawBody, sendJson } from './_lib/http';
+import { putObject, publicUrlForKey } from './_lib/s3.js';
+import { requireAdmin } from './_lib/auth.js';
+import { readRawBody, sendJson } from './_lib/http.js';
 
 const MIME_EXT: Record<string, string> = {
     'image/jpeg': 'jpg',
