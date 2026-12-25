@@ -159,10 +159,7 @@ const Shop: React.FC = () => {
             <header className="fixed top-0 inset-x-0 z-40 bg-carbon/85 backdrop-blur-xl border-b border-graphite">
                 <div className="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
                     <Link to="/" className="flex items-center gap-3 text-optic shrink-0" aria-label="GOHARDREPUBLIC Home">
-                        <img src={logo} alt="GOHARDREPUBLIC" className="h-8 w-auto invert" />
-                        <span className="hidden sm:block font-display font-bold text-sm tracking-[0.18em] uppercase">
-                            REPUBLIC
-                        </span>
+                        <img src={logo} alt="GOHARDREPUBLIC" className="h-7 w-auto sm:h-8" />
                     </Link>
 
                     <nav className="hidden md:flex items-center gap-8 font-mono text-[10px] tracking-[0.2em] uppercase text-ash">

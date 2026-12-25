@@ -725,10 +725,7 @@ const Dashboard: React.FC = () => {
           <div className="absolute inset-0 film-grain" />
 
           <Link to="/" className="relative z-10 inline-flex items-center gap-3">
-            <img src={logo} alt="GOHARDREPUBLIC" className="h-9 w-auto invert" />
-            <span className="font-display font-bold text-base tracking-[0.18em] uppercase">
-              REPUBLIC
-            </span>
+            <img src={logo} alt="GOHARDREPUBLIC" className="h-8 w-auto" />
           </Link>
 
           <div className="relative z-10">
@@ -755,10 +752,7 @@ const Dashboard: React.FC = () => {
         <div className="flex-1 flex items-center justify-center px-5 py-10 sm:px-10 sm:py-14">
           <div className="w-full max-w-sm">
             <Link to="/" className="mb-8 sm:mb-12 inline-flex items-center gap-3 lg:hidden">
-              <img src={logo} alt="GOHARDREPUBLIC" className="h-8 w-auto invert" />
-              <span className="font-display font-bold text-sm tracking-[0.18em] uppercase">
-                REPUBLIC
-              </span>
+              <img src={logo} alt="GOHARDREPUBLIC" className="h-7 w-auto" />
             </Link>
 
             <div className="mb-8 sm:mb-10">
@@ -836,13 +830,8 @@ const Dashboard: React.FC = () => {
     <div className="flex flex-col h-full">
       <div className="px-6 pt-7 pb-9">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="GOHARDREPUBLIC" className="h-8 w-auto invert" />
-          <div>
-            <span className="block font-display font-bold text-sm tracking-[0.18em] uppercase text-optic">
-              REPUBLIC
-            </span>
-            <span className="block font-mono text-[8px] tracking-[0.22em] uppercase text-ash mt-1">Brand Admin</span>
-          </div>
+          <img src={logo} alt="GOHARDREPUBLIC" className="h-7 w-auto" />
+          <span className="block font-mono text-[8px] tracking-[0.22em] uppercase text-ash">Brand Admin</span>
         </Link>
       </div>
 
@@ -902,10 +891,7 @@ const Dashboard: React.FC = () => {
       {/* Mobile top bar */}
       <div className="sticky top-0 z-40 lg:hidden h-16 flex items-center justify-between border-b border-graphite bg-carbon px-5">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="GOHARDREPUBLIC" className="h-8 w-auto invert" />
-          <span className="font-display font-bold text-sm tracking-[0.18em] uppercase">
-            REPUBLIC
-          </span>
+          <img src={logo} alt="GOHARDREPUBLIC" className="h-7 w-auto" />
         </Link>
         <button
           type="button"

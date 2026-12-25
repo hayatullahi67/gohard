@@ -13,8 +13,7 @@ const Footer: React.FC = () => {
                 <img
                   src={logo}
                   alt="GOHARDREPUBLIC"
-                  className="h-[120px] w-[120px] object-contain"
-                  style={{ filter: 'brightness(0) invert(1)' }}
+                  className="h-12 w-auto object-contain"
                 />
               </Link>
             </div>

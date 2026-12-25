@@ -13,10 +13,7 @@ const ArchiveFooter: React.FC = () => {
             <div className="w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
                 <div className="lg:col-span-5 space-y-5">
                     <div className="flex items-center gap-3">
-                        <img src={logo} alt="GOHARDREPUBLIC" className="h-9 w-auto invert" />
-                        <span className="font-display font-bold text-base tracking-[0.18em] uppercase">
-                            REPUBLIC
-                        </span>
+                        <img src={logo} alt="GOHARDREPUBLIC" className="h-8 w-auto" />
                     </div>
                     <p className="text-sm text-ash max-w-sm leading-relaxed">
                         “GOHARDREPUBLIC — where we go hard or we don’t go at all. We wear our struggle like a badge, and

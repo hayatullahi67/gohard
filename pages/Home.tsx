@@ -175,10 +175,7 @@ const Home: React.FC = () => {
                         className="flex items-center gap-3 text-optic shrink-0"
                         aria-label="GoHardRepublic Home"
                     >
-                        <img src={logo} alt="GOHARDREPUBLIC" className="h-8 w-auto invert" />
-                        <span className="hidden sm:block font-display font-bold text-sm tracking-[0.18em] uppercase">
-                            REPUBLIC
-                        </span>
+                        <img src={logo} alt="GOHARDREPUBLIC" className="h-7 w-auto sm:h-8" />
                     </button>
 
                     <nav className="hidden md:flex items-center gap-8 font-mono text-[10px] tracking-[0.2em] uppercase text-ash">
